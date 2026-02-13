@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EyeX Controller</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>EyeX</h1>
+        </div>
+
+        <!-- Preset Selection -->
+        <div class="control-group">
+            <label>Preset:</label>
+            <div class="preset-grid" id="presetGrid">
+                <button class="preset-card" data-preset="none" type="button">
+                    <div class="preset-preview"></div>
+                    <span>None</span>
+                </button>
+                <button class="preset-card" data-preset="darkx" type="button">
+                    <div class="preset-preview"></div>
+                    <span>DarkX</span>
+                </button>
+                <button class="preset-card" data-preset="eyeComfort" type="button">
+                    <div class="preset-preview"></div>
+                    <span>Eye Comfort</span>
+                </button>
+                <button class="preset-card" data-preset="readingMode" type="button">
+                    <div class="preset-preview"></div>
+                    <span>Reading Mode</span>
+                </button>
+                <button class="preset-card" data-preset="nightMode" type="button">
+                    <div class="preset-preview"></div>
+                    <span>Night Mode</span>
+                </button>
+                <button class="preset-card" data-preset="coolBlue" type="button">
+                    <div class="preset-preview"></div>
+                    <span>Cool Blue</span>
+                </button>
+                <button class="preset-card" data-preset="warmAmber" type="button">
+                    <div class="preset-preview"></div>
+                    <span>Warm Amber</span>
+                </button>
+                <button class="preset-card" data-preset="custom" type="button">
+                    <div class="preset-preview preset-custom"></div>
+                    <span>Custom</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Custom Settings (shown when Custom is selected) -->
+        <div id="customSettings" class="custom-settings" style="display: none;">
+            <div class="control-group">
+                <label for="colorPicker">Color:</label>
+                <div class="color-input-group">
+                    <input type="color" id="colorPicker" value="#FFA500">
+                    <input type="text" id="colorText" value="#FFA500" maxlength="7">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="opacitySlider">Opacity: <span id="opacityValue">20%</span></label>
+                <input type="range" id="opacitySlider" min="0" max="100" value="20" step="1">
+            </div>
+        </div>
+
+        <!-- Preview Box -->
+        <div class="preview-box" id="previewBox">
+            <span>Preview</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+            <button id="resetBtn" class="btn btn-secondary">Reset Site</button>
+        </div>
+
+        <!-- Footer Info -->
+        <div class="footer">
+            <p class="info-text" id="infoText">Changes apply only to the current site</p>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
